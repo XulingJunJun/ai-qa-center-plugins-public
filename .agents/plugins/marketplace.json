@@ -1,0 +1,20 @@
+{
+  "name": "ai-qa-plugins",
+  "interface": {
+    "displayName": "AI QA Center 团队插件"
+  },
+  "plugins": [
+    {
+      "name": "ai-qa-center",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-qa-center"
+      },
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      }
+    }
+  ]
+}

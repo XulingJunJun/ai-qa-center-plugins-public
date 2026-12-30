@@ -1,0 +1,8 @@
+# Preserve verified runtime bytes on both platforms, including command-file line endings.
+* -text
+Install-Windows.cmd whitespace=cr-at-eol
+Setup-Chrome.cmd whitespace=cr-at-eol
+plugins/ai-qa-center/LICENSE-node -whitespace
+plugins/ai-qa-center/python/LICENSE.txt -whitespace
+THIRD_PARTY_NOTICES.md -whitespace
+plugins/ai-qa-center/python/python314._pth whitespace=cr-at-eol

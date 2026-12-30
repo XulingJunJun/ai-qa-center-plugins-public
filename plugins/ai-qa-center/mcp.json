@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "ai_qa_center": {
+      "type": "stdio",
+      "command": "./python/python",
+      "args": [
+        "-IBS",
+        "-X",
+        "utf8",
+        "entry.py"
+      ],
+      "cwd": "./",
+      "env_vars": [
+        "DISPLAY",
+        "XAUTHORITY",
+        "WAYLAND_DISPLAY",
+        "XDG_RUNTIME_DIR",
+        "CODEX_HOME",
+        "HTTPS_PROXY",
+        "HTTP_PROXY",
+        "ALL_PROXY",
+        "NO_PROXY",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "QA_CHROMIUM_EXECUTABLE",
+        "QA_WORKBENCH_TASK",
+        "LOCALAPPDATA",
+        "APPDATA",
+        "USERPROFILE",
+        "ProgramFiles",
+        "TEMP",
+        "TMP",
+        "SystemRoot"
+      ],
+      "startup_timeout_sec": 300,
+      "tool_timeout_sec": 300
+    }
+  }
+}
