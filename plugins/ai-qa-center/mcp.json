@@ -23,6 +23,8 @@
         "PLAYWRIGHT_BROWSERS_PATH",
         "QA_CHROMIUM_EXECUTABLE",
         "QA_WORKBENCH_TASK",
+        "SSH_CONNECTION",
+        "QA_LAN_ADDRESS",
         "LOCALAPPDATA",
         "APPDATA",
         "USERPROFILE",

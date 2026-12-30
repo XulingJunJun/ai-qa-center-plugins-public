@@ -60,7 +60,9 @@ class Components:
         release = "https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/download/v"
         if self.manifest["url"] != release + self.manifest["version"]:
             raise ValueError("运行组件来源不匹配")
-        url = self.manifest["url"] + "/" + TARGET + "-" + name
+        # Unchanged optional components retain their original checksums and release.
+        base = self.manifest["url"] if name == "runtime.zip" else release + "0.9.2"
+        url = base + "/" + TARGET + "-" + name
         for attempt in range(3):
             try:
                 with tempfile.TemporaryDirectory(dir=folder) as tmp:

@@ -1,17 +1,15 @@
 ---
 name: qa
-description: 打开 AI QA Center 工作台、生成个人 Chrome 一次性授权链接、查看本机 QA 项目、按名称新建模块，将当前对话的 Bug 批量同步到 QA 平台指定模块，或按明确要求回传测试、修复和复测结果。用户单独发送 $qa 时打开工作台。普通编程、测试或讨论插件配置时不触发。
+description: 生成 AI QA Center 工作台的个人内网 HTTPS 链接、查看本机 QA 项目、按名称新建模块，将当前对话的 Bug 批量同步到 QA 平台指定模块，或按明确要求回传测试、修复和复测结果。用户单独发送 $qa 时返回工作台链接。普通编程、测试或讨论插件配置时不触发。
 ---
 
 # AI QA Center
 
-用户单独发送 `$qa`、要求打开工作台或用 Windows Chrome 打开时，调用本插件的 `ai_qa_center.open_workbench()` 一次。默认参数会使用已连接的 Windows 助手建立或复用 SSH 转发并自动打开 Chrome。不要另开 Codex 内置浏览器。
+用户发送 `$qa`、要求打开工作台或索取工作台链接时，在当前会话主机调用一次本插件的 `ai_qa_center.open_workbench(lan=true)`。无论远程 Linux 还是本机 Windows，默认都只返回链接，不启动浏览器、连接助手或端口转发。
 
-- 仅当用户索取链接、不希望自动打开或想自行选择浏览器时才使用 `link_only=true`。已连接的助手会先检查转发。仅当用户明确提供了已转发的本机 HTTP 回环地址及端口时传 `browser_origin`，它会跳过自动连接。不要猜测端口。
-- 若 `opened=true`，按结果简短确认，勿再打开网页或请求链接。若返回 `preview`，只提供该临时预览链接。
-- 已连接助手返回 `connection=ssh` 和 `url` 时，可把完整链接作为 Markdown 链接交给请求者。其他链接只在对应主机或用户已确认的转发上使用。链接有效期 5 分钟，仅可兑换一次，不要预访问、单独显示凭证或写入日志。
-- 远程会话返回 `connection=local-only` 或未连接助手的远端回环链接时，不把它当作 Windows 已可访问的链接。告知用户首次需在 Windows 运行插件目录下的 `Setup-Chrome.cmd`，确认同一 SSH 主机并选择是否随登录启动。已安装时检查开始菜单的 AI QA Center Chrome 和 `%LOCALAPPDATA%\AI-QA-Center-Chrome\desktop-status.txt`，等待 READY 后再发送 `$qa`。若需要安装包，可在已安装的插件目录运行 `./python/python -IBS desktop_setup.py --bundle <新的绝对路径.zip>`，把导出的助手包交给用户，勿附带任何用户配置或密钥。
-- 连接失败时说明工具返回的原因，不要把失败描述成已打开。不要创建其他监听服务、修改 SSH 设置或公开工作台。不要在聊天及日志中写入长期配对码、登录信息、密钥或 open.url 的内容。
+- `connection=lan` 时，把完整的 `url` 原样放入一个 Markdown 链接「打开 QA 工作台」，提醒仅限可访问该主机的内网或 VPN，5 分钟内使用一次。若 `self_signed=true`，一并给出 `certificate_sha256` 供首次访问时核对，指纹不符就停止。不要预览、访问、缩短或单独打印凭证，也不要把授权链接交给他人。另一台设备需要新链接。
+- 仅当用户明确要求本机回环、已有转发或旧 SSH 助手时使用 `lan=false`。已知转发地址时传入用户提供的 `browser_origin`（仅 HTTP 回环地址及端口），只需要链接时传 `link_only=true`。若 `opened=true`，简短确认即可。勿将远程回环地址当成跨设备链接。
+- 无法生成链接时说明工具返回的原因，勿自建公网隧道、修改防火墙或 SSH 配置。不要输出长期配对码、登录信息、密钥或 open.url 的内容。
 
 ## 在普通对话中创建模块和同步 Bug
 
