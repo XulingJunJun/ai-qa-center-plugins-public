@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.9.4** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.9.5** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.9.4](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.4) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.9.5](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -48,6 +48,19 @@ codex plugin add ai-qa-center@ai-qa-plugins
 多网卡或需指定 VPN 网卡时，可在工作台主机设置环境变量 `QA_LAN_ADDRESS`，值为该机已分配的内网 IPv4 地址。若公司可签发受设备信任的证书，请将包含该 IP 的证书链和对应私钥分别保存为工作台数据目录中的 `lan-cert.pem` 和 `lan-key.pem`。证书的主体备用名称（SAN）应包含该 IP，私钥仅限当前用户读取。更改配置后，等任务结束再重启工作台并申请新链接。
 
 内网端口不可达时，可以明确指定使用[已有的 Windows SSH 连接助手](WINDOWS.md#通过-ssh-连接远程-linux-的备选方式)，0.9.2 助手无需升级。如果已有 SSH 转发，请把实际使用的本机 HTTP 回环地址和端口告诉 Codex。临时 HTTPS 入口不开放 MCP 桥接接口，在所有链接和会话失效后自动关闭。
+
+## 首次初始化
+
+首次进入工作台会打开「环境与授权」。可选「后台继续」或「稍后设置」，随时从右上角的 Codex 状态按钮返回。已有连接会优先复用。
+
+1. **准备组件**　工作台在插件运行的 Windows 或 Linux 主机上检查依赖。缺少时，它会为当前用户准备飞书 CLI、MasterGo 连接器和 Chromium 无头浏览器。首次下载需要访问 GitHub Releases 和 Playwright 下载服务。已有可用的 Chrome、Edge 或 Chromium 时会跳过浏览器下载。Linux 如缺少浏览器系统库，请联系管理员安装后再点「重新检测」。
+2. **登录飞书**　扫码或打开授权页。首次使用可能需要先确认创建个人应用，再授权读取知识库、文档和电子表格。新用户无需复制 MCP 地址。旧版已连接的远程飞书 MCP 继续读取文档，表格由飞书 CLI 读取，两个登录状态分别检查。
+3. **连接 MasterGo**　如无已配置的连接，在向导中输入[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)。请勿将令牌发到聊天中。
+4. **确认授权**　展开查看工具后点击「完成配置并授权」。工作台向 Codex 注册所需的连接，批准 QA 插件 15 个工具、飞书和 MasterGo 各 2 个工具，并重新验证连接和权限。只想启用部分功能时，可在「分组授权」中管理已连接服务的权限。
+
+配置会写入当前系统用户的 Codex 配置文件，包含 MasterGo 令牌，使用同一配置的其他对话也会生效。已有对话未刷新时，请新建 Codex 对话。向导保留手动配置的连接和权限。撤销工作台添加的授权会保留连接，若需注销账号或吊销令牌，请在对应服务中操作。
+
+连接成功后仍需本人能读取目标文件。文档、设计稿截图和测试地址会在具体检测时核验。团队策略、文件分享范围和图层导出权限继续生效。
 
 ## 第一次检测
 
@@ -81,17 +94,14 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 ## 资料和工具权限
 
-在「环境与授权」中按需配置连接，已有同名服务可复用。选择工具并确认授权后，点击「重新检测」。
+若首次核对失败，可在「环境与授权」中重新检测。
 
-- **飞书文档**　使用本人在飞书开放平台取得的 MCP 连接信息，或使用界面提供的 OAuth 登录方式。核对 `wiki_v2_space_getNode` 和 `docx_v1_document_rawContent` 以及目标文件的读取权限。
-- **飞书电子表格**　运行工作台的主机还需安装并登录 `lark-cli`。链接带 `?sheet=…` 时只读指定工作表。也可直接上传 CSV 或 XLSX 文件。
-- **MasterGo**　可在[个人设置](https://mastergo.com/help/ai-features/magic-mcp.html)获取访问令牌。授权工具后允许读取图层和导出截图，实际可用范围由账号与文件权限决定。导出返回 `10020` 时请核对图层导出权限。
-- **结果回传**　按需批准测试回传、修复回执、复测评论和接口补充。普通对话的手动同步遵循 Codex 对该工具的审批设置。
-- **浏览器取证**　仅对获准的测试地址启用。运行工作台的主机需要可用的 Chromium、Chrome 或 Edge。必要时可通过 `QA_CHROMIUM_EXECUTABLE` 指定浏览器路径。
+- **飞书文档**　新连接使用飞书 CLI 登录。复用旧 MCP 时，需包含 `wiki_v2_space_getNode` 和 `docx_v1_document_rawContent`。旧 OAuth 登录失效时，可在向导里重新登录。
+- **飞书电子表格**　链接带 `?sheet=…` 时只读指定工作表。表格过大或暂时无法登录时，可上传 CSV 或 XLSX 文件。
+- **MasterGo**　账号需能访问设计文件。导出返回 `10020` 时请核对图层导出权限。
+- **浏览器取证**　仅对获准的测试地址启用。必要时可通过 `QA_CHROMIUM_EXECUTABLE` 指定浏览器路径。
 
 预检会尝试读取所选资料并检查测试地址的连通性。预检不调用模型，是否能成功登录和完成业务操作仍需实际验证。任务会把选定资料、补充要求和审核意见交给 Codex 处理，相关连接也会访问对应的外部服务。
-
-工具连接和授权保存在当前用户的 Codex 配置中，使用同一配置的其他会话也会生效。可在「环境与授权」撤销工作台添加的批准。如需使令牌失效，还应在相应服务中撤销令牌。
 
 ## 测试环境和数据
 
@@ -131,4 +141,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.4) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)

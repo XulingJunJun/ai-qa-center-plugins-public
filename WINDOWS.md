@@ -1,6 +1,6 @@
 # 在 Windows 使用 AI QA Center
 
-## 0.9.4 版如何打开工作台
+## 0.9.5 版如何打开工作台
 
 在本机或远程 Codex 对话中发送 **`$qa`** 或「打开 QA 工作台」。Codex 会回复一个内网 HTTPS 链接。用电脑或手机浏览器点击即可自动授权，无需安装连接助手、手动转发端口或复制配对码。插件不会自动打开浏览器。
 
@@ -27,7 +27,11 @@
 
 也可按 [命令行安装步骤](README.md#也可以用命令行安装) 操作。桌面版和命令行任选一种即可。
 
-首次启动需要联网。启动器按需从 [v0.9.4](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.4) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
+首次启动需要联网。启动器按需从 [v0.9.5](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
+
+## 首次初始化
+
+在「环境与授权」中登录飞书、输入 MasterGo 个人令牌，再点击「完成配置并授权」。工作台会复用已安装的 Edge 或 Chrome，缺少可用浏览器时会为当前用户准备 Chromium。飞书 CLI 直接使用 Windows 可执行程序，无需 WSL 或额外安装 Node.js。远程对话启动的工作台会在远程主机准备这些组件。详见[初始化步骤](README.md#首次初始化)。
 
 ## 通过 SSH 连接远程 Linux 的备选方式
 
