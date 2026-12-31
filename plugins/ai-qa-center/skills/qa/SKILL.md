@@ -35,8 +35,8 @@ description: 获取 AI QA Center 工作台的固定内网 HTTPS 地址或授权�
 
 ## 前端设计稿取图
 
-- 优先用本轮已选且匹配的 `design_file`，或用户提供的原图（`design_source=manual`）。经授权的 MasterGo 图层导出或同机 Vibe `get_screenshot` 取得的原图填 `original`。不要降级、反复索要令牌或擅自扩大授权。
-- 用 `mcp__getDesignSections` 核对画板、分区和状态。平台任务可直接填 `design="mastergo:19"`（换成实际 sectionIndex）、`design_links=[本轮选中的画板链接]` 和 `design_note`。工作台优先导出，失败自动还原。
+- 优先用本轮已选且匹配的 `design_file`，或用户提供的原图（`design_source=manual`）。运行中用 `export_design_image(ref, source_id, section)` 取得的原图填 `original`。不要降级、反复索要令牌或擅自扩大授权。
+- 只使用当前任务 `get_task` 的 `material_sources`，调用 `read_material(ref, source_id, section, offset)` 读取文档和图层，按 next_offset 分页。禁止另调用户的飞书或 MasterGo 服务。平台任务可直接填 `design="mastergo:19"`（换成实际 sectionIndex）、`design_links=[本轮选中的画板链接]` 和 `design_note`。工作台优先导出，失败自动还原。
 - 普通对话无法导出或需组合多个分区时，主动将相应分区的 JSON 保存到证据目录，或按图层坐标、样式、文本及可用 SVG 组合成静态自包含 HTML（body 下唯一 main，内嵌样式、字体、SVG，无脚本与外链）。单分区 JSON 可带按图层 ID 索引的 svgs 字典。用文件名填 `design`，提供 `design_links` 和 `design_note`，工具自动渲染 PNG 并标注还原图。不能用还原图做像素级验收。仅有邻近状态要注明限制，不能虚构未提供的状态。
 - 仍取不到图时说明原因及对应图层链接，保留空位，提示在 Bug Review 补图。禁止将实测图、示意图或其他页面冒充设计稿。
 

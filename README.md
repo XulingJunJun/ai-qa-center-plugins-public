@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.9.10** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.10.0** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.9.10](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.10) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.10.0](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.0) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -54,19 +54,19 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 首次进入工作台时，系统会在运行插件的主机上自动检查组件。飞书 CLI 是必需组件。系统中没有可用版本，或版本缺少扫码登录、读表等命令时，工作台会自动为当前用户安装兼容版本，保留原安装。工作台也会准备 MasterGo 连接器和浏览器，优先复用已有的 Chrome、Edge 或 Chromium。首次下载需要访问 GitHub Releases 和 Playwright 下载服务。
 
-「环境与授权」只提示需要你操作的事项，已有登录和连接会优先复用。可随时点击右上角的 Codex 状态返回。
+首次安装或从旧版升级后，打开右上角的「环境与授权」。每位成员用自己的系统账号、Codex 账号和资料权限完成一次设置，无需手动编辑 Codex 配置。
 
-1. **登录飞书**　扫码或打开授权页。首次使用可能要先确认创建个人应用，再授权读取知识库、文档和电子表格。已配置远程飞书 MCP 时，文档继续使用该连接，飞书 CLI 仍需单独获得电子表格只读权限。
-2. **连接 MasterGo**　没有可复用的连接时，在工作台输入[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)，请勿将令牌发到聊天中。仅支持读取图层的连接也能完成初始化。能读取设计数据不代表能导出图片。
-3. **完成配置并授权**　点击一次即可注册连接并授权工作台需要的全部工具，包括 QA 插件的 15 个工具、飞书和 MasterGo 各 2 个工具。代码修复时仍需单独确认允许修改的仓库。
+1. **登录飞书**　扫码或打开授权页，按提示创建个人应用，并只读授权知识库、新版文档和电子表格。工作台使用独立的飞书登录目录。
+2. **连接 MasterGo**　在工作台输入自己的[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)。令牌加密保存在工作台主机，请勿发送到聊天。连接器只支持读取图层时仍可完成设置。
+3. **完成配置并授权**　确认工作台任务可通过 QA 工具读取本次所选资料、执行已同意的浏览器取证和回传结果。代码修复仍需另外确认仓库范围。
 
-配置会写入当前系统用户的 Codex 配置文件，包含 MasterGo 令牌，使用同一配置的其他对话也会生效。已有对话未刷新时，请新建 Codex 对话。向导保留手动配置的连接和权限。撤销工作台添加的授权会保留连接，若需注销账号或吊销令牌，请在对应服务中操作。
+工作台在插件内调用飞书 CLI 和 MasterGo 连接器，不会向 Codex 注册外部 MCP，也不会改写已有配置或导入旧令牌。授权只随工作台任务生效，已有工具限制仍然有效。撤销授权会停用插件的资料读取和任务自动授权，保留登录信息。若需注销账号或吊销令牌，请在对应服务中操作。旧版或手动设置的连接和权限由本人管理。
 
 连接成功后仍需本人能读取目标文件。文档、设计稿截图和测试地址会在具体检测时核验。团队策略、文件分享范围和图层导出权限继续生效。
 
 ### 在 Bug Review 核对设计稿来源
 
-1. **设计稿原图**　检测先核对「模块配置 → 资料库」中本次勾选的 UI 设计稿。请保留图层链接，注明页面、状态和版本，可粘贴或上传原图。若没有匹配的原图，任务会尝试通过已授权的 MasterGo 工具导出目标图层，包括同机已连接的 [MasterGo Vibe MCP](https://mastergo.com/help/ai-features/vibe-mcp.html)。
+1. **设计稿原图**　检测先核对「模块配置 → 资料库」中本次勾选的 UI 设计稿。请保留图层链接，注明页面、状态和版本，可粘贴或上传原图。若没有匹配的原图，仅当插件内置的 MasterGo 连接器支持导出时，任务才会尝试导出目标图层。
 2. **图层还原图**　无法导出时，工作台会根据已核对的 [MasterGo 图层](https://mastergo.com/help/ai-features/magic-mcp.html) 自动渲染静态 PNG。点击图片可查看来源说明和关联画板。还原图可能缺少部分图层或图标，仅供参考，不能用于像素级验收。请勿用实测截图代替设计稿。
 3. **手动上传**　无法还原时，在空白设计稿栏点击「补充设计稿」。已有还原图时，点击「上传原图」，预览后选择「确认替换」。旧图保留在「评论与记录」中。手动补图不调用 Codex，不改变审核结果。历史图片缺少来源信息时显示「来源未标注」。
 
@@ -108,7 +108,7 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 若首次核对失败，可在「环境与授权」中重新检测。
 
-- **飞书文档**　新连接使用飞书 CLI 登录。复用旧 MCP 时，需包含 `wiki_v2_space_getNode` 和 `docx_v1_document_rawContent`。旧 OAuth 登录失效时，可在向导里重新登录。
+- **飞书文档**　请在工作台登录自己的飞书账号，确认只读范围和目标文档的分享权限。登录失效后在向导里重新登录。
 - **飞书电子表格**　链接带 `?sheet=…` 时只读指定工作表。表格过大或暂时无法登录时，可上传 CSV 或 XLSX 文件。
 - **MasterGo**　账号需能访问设计文件。导出返回 `10020` 时请核对图层导出权限和服务可用性。
 - **浏览器取证**　仅对获准的测试地址启用。必要时可通过 `QA_CHROMIUM_EXECUTABLE` 指定浏览器路径。
@@ -153,4 +153,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.10) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.0) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
