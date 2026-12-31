@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.10.3** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.10.4** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.10.3](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.3) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.10.4](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.4) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -59,6 +59,8 @@ codex plugin add ai-qa-center@ai-qa-plugins
 1. **登录飞书**　Linux 工作台会优先复用本机当前的飞书 CLI 应用，你只需扫码一次授权个人账号。没有应用或首次使用 Windows 时，先扫码创建应用，再授权个人账号。工作台单独保存个人登录信息，不导入系统 CLI 的个人登录令牌。知识库、新版文档和电子表格共用只读授权。
 2. **连接 MasterGo**　在工作台输入自己的[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)。令牌加密保存在工作台主机，请勿发送到聊天。连接器只支持读取图层时仍可完成设置。
 3. **完成配置并授权**　确认工作台任务可通过 QA 工具读取本次所选资料、执行已同意的浏览器取证和回传结果。代码修复仍需另外确认仓库范围。
+
+检查 QA MCP 时，如果服务暂时不可用或缺少工具，工作台会自动重试两次。仍未通过时，请按提示检查具体工具、插件或权限，然后点击「重新检测」。授权失败后，当前弹窗会保留刚输入的 MasterGo 令牌，方便再次提交。关闭弹窗或刷新页面会清空未保存的输入。
 
 工作台在插件内调用飞书 CLI 和 MasterGo 连接器，不会向 Codex 注册外部 MCP，也不会改写已有配置或导入旧令牌。授权只随工作台任务生效，已有工具限制仍然有效。撤销授权会停用插件的资料读取和任务自动授权，保留登录信息。若需注销账号或吊销令牌，请在对应服务中操作。旧版或手动设置的连接和权限由本人管理。
 
@@ -157,4 +159,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.3) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.10.4) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
