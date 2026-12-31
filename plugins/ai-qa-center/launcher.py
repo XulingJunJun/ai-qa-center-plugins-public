@@ -418,10 +418,15 @@ def serve_mcp():
     with lock():
         runtime = install()
     os.environ["QA_STUDIO_HOME"] = str(DB_HOME)
+    # The lazy web worker provisions the bundled node before ordinary QA calls.
+    os.environ["PLAYWRIGHT_NODEJS_PATH"] = shutil.which("node") or str(runtime / "node")
     sys.path[:0] = [str(runtime / "app"), str(runtime / "lib")]
     from desktop_relay import open_desktop
+
+    from studio import local
     from studio.mcp_server import call, enable_workbench, mcp
 
+    local.bind_plugin(enabled, VERSION)
     enable_workbench(
         lambda: ensure()[1]["port"],
         open_workbench,

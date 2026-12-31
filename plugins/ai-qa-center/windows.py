@@ -301,8 +301,9 @@ def main():
     elif sys.argv[1:] == ["--web"]:
         workbench.web()
     else:
-        from studio import mcp_server
+        from studio import local, mcp_server
 
+        local.bind_plugin(enabled, manifest["version"])
         mcp_server.enable_workbench(workbench.ensure)
         mcp_server.mcp.run(transport="stdio")
 

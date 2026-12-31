@@ -30,8 +30,15 @@ description: 获取 AI QA Center 工作台的固定内网 HTTPS 地址或授权�
 用户要求给已同步的 Bug 补设计稿或当前实现截图时，直接更新原单，无需复核任务或 ref。不要重发新增清单、创建模块、使用其他模块或绕过去重。
 
 1. 用同一工作台的 `list_projects`、`get_project` 核对已有模块。指定 `project_id` 和 `module_id`，用 `issue_ids` 查询原单数字 ID，或用 `issue_codes` 查询完整编号。不要截取编号的数字部分猜测 ID。逐条核对返回的标题、层级与空图位。目标不清晰时先澄清。
-2. 只补用户要求的空图位。将与原单状态对应的真实设计稿导出图填入 `design`，真实平台截图填入 `shot`。优先核对用户提供的原图或已授权的 MasterGo 图层导出。若 Magic MCP 缺少导出工具或接口返回 404，不要降级或反复索要令牌。若同机已连接并获准使用 MasterGo Vibe，可通过 `get_screenshot` 指定文件和图层导出 1 倍 PNG。拿不到原图时给出对应图层链接（如有），提示在 Bug Review 的「补充设计稿」粘贴或上传原图。不得用还原图、示意图或其他页面代替。
+2. 只补用户要求的空图位。真实平台截图填入 `shot`。设计稿先核对页面、状态和版本，再按下方取图规则填写 `design`。
 3. 用 `submit_bugs` 传入已确认的 `module_id`、`evidence_dir` 绝对路径和 `supplements` 数组。每项填写该次查询返回的 `issue_id`（取 `id`）、`version` 和待补图片文件名。请勿混传 `issues`。先用 `dry_run=true` 预检，若用户只要求预检则到此为止。确认目标一致后按原请求正式提交，报告补图、跳过数量和记录号。遇到冲突重新核对，不能覆盖已有图片或改变审核结论。
+
+## 前端设计稿取图
+
+- 优先用本轮已选且匹配的 `design_file`，或用户提供的原图（`design_source=manual`）。经授权的 MasterGo 图层导出或同机 Vibe `get_screenshot` 取得的原图填 `original`。不要降级、反复索要令牌或擅自扩大授权。
+- 用 `mcp__getDesignSections` 核对画板、分区和状态。平台任务可直接填 `design="mastergo:19"`（换成实际 sectionIndex）、`design_links=[本轮选中的画板链接]` 和 `design_note`。工作台优先导出，失败自动还原。
+- 普通对话无法导出或需组合多个分区时，主动将相应分区的 JSON 保存到证据目录，或按图层坐标、样式、文本及可用 SVG 组合成静态自包含 HTML（body 下唯一 main，内嵌样式、字体、SVG，无脚本与外链）。单分区 JSON 可带按图层 ID 索引的 svgs 字典。用文件名填 `design`，提供 `design_links` 和 `design_note`，工具自动渲染 PNG 并标注还原图。不能用还原图做像素级验收。仅有邻近状态要注明限制，不能虚构未提供的状态。
+- 仍取不到图时说明原因及对应图层链接，保留空位，提示在 Bug Review 补图。禁止将实测图、示意图或其他页面冒充设计稿。
 
 ## 工作台任务
 

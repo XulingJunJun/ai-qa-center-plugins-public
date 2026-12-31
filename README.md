@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.9.9** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.9.10** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.9.9](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.9) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.9.10](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.10) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -64,14 +64,13 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 连接成功后仍需本人能读取目标文件。文档、设计稿截图和测试地址会在具体检测时核验。团队策略、文件分享范围和图层导出权限继续生效。
 
-### 使用 MasterGo 设计稿原图
+### 在 Bug Review 核对设计稿来源
 
-在 MasterGo 中选中对应图层，[导出 1 倍 PNG](https://mastergo.com/help/dev-mode/enter.html)。在 Windows 浏览器打开远程 Linux 工作台时，也可以直接从电脑上传图片，无需传递浏览器 Cookie。
+1. **设计稿原图**　检测先核对「模块配置 → 资料库」中本次勾选的 UI 设计稿。请保留图层链接，注明页面、状态和版本，可粘贴或上传原图。若没有匹配的原图，任务会尝试通过已授权的 MasterGo 工具导出目标图层，包括同机已连接的 [MasterGo Vibe MCP](https://mastergo.com/help/ai-features/vibe-mcp.html)。
+2. **图层还原图**　无法导出时，工作台会根据已核对的 [MasterGo 图层](https://mastergo.com/help/ai-features/magic-mcp.html) 自动渲染静态 PNG。点击图片可查看来源说明和关联画板。还原图可能缺少部分图层或图标，仅供参考，不能用于像素级验收。请勿用实测截图代替设计稿。
+3. **手动上传**　无法还原时，在空白设计稿栏点击「补充设计稿」。已有还原图时，点击「上传原图」，预览后选择「确认替换」。旧图保留在「评论与记录」中。手动补图不调用 Codex，不改变审核结果。历史图片缺少来源信息时显示「来源未标注」。
 
-- **检测前**　在「模块配置 → 资料库」选择「UI 设计稿」，填写页面和状态，保留图层链接。可在资料内容框粘贴图片或上传附件。检测会优先核对所选设计稿原图。页面、状态和版本匹配后，可直接将原图用于对应 Bug。
-- **已有 Bug**　在 Bug Review 的空白设计稿栏点击「补充设计稿」，选图或粘贴图片，预览后点击「确认补图」。只补当前原单，保留审核结果，不调用 Codex。支持静态 PNG、JPEG 和 WebP，单张不超过 12 MiB，最长边不超过 12,000 像素，总计不超过 1,600 万像素。
-
-[Magic MCP](https://mastergo.com/help/ai-features/magic-mcp.html) 可以读取图层结构。连接没有截图工具或导出接口返回 404 时，请使用以上原图流程。若同机已连接并授权 [MasterGo Vibe MCP](https://mastergo.com/help/ai-features/vibe-mcp.html)，也可让 Codex 从已打开的文件导出目标图层。
+建议在 MasterGo 中选中目标图层，[导出 1 倍 PNG](https://mastergo.com/help/dev-mode/enter.html)。即使工作台运行在远程 Linux，也可直接在 Windows 浏览器中粘贴或上传，无需传递 Cookie。支持静态 PNG、JPEG 和 WebP，单张不超过 12 MiB，最长边不超过 12,000 像素，总计不超过 1,600 万像素。
 
 ## 第一次检测
 
@@ -103,7 +102,7 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 `submit_bugs` 支持批量录入和去重，无需预先发起检测或提供任务引用。可使用本机 JSON 报告和截图目录。同步后进入「测试记录」，筛选「手动同步 Bug」，查看新增、补图和跳过的条目。同步不会启动新的模型检测或更换模块对话。
 
-已经同步的前端 Bug 可以在普通对话中直接补图，无需发起复核或提供任务引用。例如可以说「给结算模块的 PAY-01 补上对应的 MasterGo 设计稿，保留已有实测截图」。Codex 会核对原单，只填空缺的设计稿或当前实现截图。原审核决定、优先级和修复历史都会保留。需要先有权限获取对应原图。
+已经同步的前端 Bug 可以在普通对话中直接补图，无需发起复核或提供任务引用。例如可以说「给结算模块的 PAY-01 补上对应的 MasterGo 设计稿，保留已有实测截图」。Codex 会核对原单，只填空缺的设计稿或当前实现截图。原审核决定、优先级和修复历史都会保留。有图层读取权限但无法导出原图时，可用核对过的图层生成还原图。补图失败或需要替换还原图时，请在 Bug Review 手动上传原图。
 
 ## 资料和工具权限
 
@@ -154,4 +153,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.9) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.10) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
