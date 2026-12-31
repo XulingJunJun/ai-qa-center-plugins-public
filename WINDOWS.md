@@ -1,6 +1,6 @@
 # 在 Windows 使用 AI QA Center
 
-## 0.9.5 版如何打开工作台
+## 0.9.6 版如何打开工作台
 
 在本机或远程 Codex 对话中发送 **`$qa`** 或「打开 QA 工作台」。Codex 会回复一个内网 HTTPS 链接。用电脑或手机浏览器点击即可自动授权，无需安装连接助手、手动转发端口或复制配对码。插件不会自动打开浏览器。
 
@@ -27,7 +27,7 @@
 
 也可按 [命令行安装步骤](README.md#也可以用命令行安装) 操作。桌面版和命令行任选一种即可。
 
-首次启动需要联网。启动器按需从 [v0.9.5](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
+首次启动需要联网。启动器按需从 [v0.9.6](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.6) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
 
 ## 首次初始化
 

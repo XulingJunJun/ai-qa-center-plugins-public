@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.9.5** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.9.6** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.9.5](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.9.6](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.6) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -90,7 +90,9 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 插件会核对目标模块。按名称创建时，`create_module` 会复用唯一的同名模块并保留原配置。目标不明确或存在多个同名模块时，请先确认目标。仅预检不会创建模块。
 
-`submit_bugs` 支持批量录入和去重，无需预先发起检测或提供任务引用。可使用本机 JSON 报告和截图目录。同步后进入「测试记录」，筛选「手动同步 Bug」，查看新增和跳过的条目。同步不会启动新的模型检测或更换模块对话。
+`submit_bugs` 支持批量录入和去重，无需预先发起检测或提供任务引用。可使用本机 JSON 报告和截图目录。同步后进入「测试记录」，筛选「手动同步 Bug」，查看新增、补图和跳过的条目。同步不会启动新的模型检测或更换模块对话。
+
+已经同步的前端 Bug 可以在普通对话中直接补图，无需发起复核或提供任务引用。例如可以说「给结算模块的 PAY-01 补上对应的 MasterGo 设计稿，保留已有实测截图」。Codex 会核对原单，只填空缺的设计稿或当前实现截图。原审核决定、优先级和修复历史都会保留。需要先有权限获取对应原图。
 
 ## 资料和工具权限
 
@@ -141,4 +143,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.5) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.6) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
