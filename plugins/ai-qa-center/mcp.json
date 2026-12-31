@@ -26,6 +26,7 @@
         "QA_WORKBENCH_TASK",
         "SSH_CONNECTION",
         "QA_LAN_ADDRESS",
+        "QA_LAN_PORT",
         "LOCALAPPDATA",
         "APPDATA",
         "USERPROFILE",
