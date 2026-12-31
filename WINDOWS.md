@@ -1,6 +1,6 @@
 # 在 Windows 使用 AI QA Center
 
-## 0.9.7 版如何打开工作台
+## 0.9.8 版如何打开工作台
 
 在本机或远程 Codex 对话中发送 **`$qa`** 或「打开 QA 工作台」。首次使用请点开本人专用的授权链接。浏览器会自动完成授权并移除凭证。收藏地址栏里的 **`https://主机内网IP:端口/`**，以后在同一浏览器直接打开即可。无需助手或端口转发。
 
@@ -28,11 +28,11 @@
 
 也可按 [命令行安装步骤](README.md#也可以用命令行安装) 操作。桌面版和命令行任选一种即可。
 
-首次启动需要联网。启动器按需从 [v0.9.7](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.7) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
+首次启动需要联网。启动器按需从 [v0.9.8](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.8) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。若安装成功但工作台没有启动，请先确认这台电脑能访问 GitHub 发布文件。
 
 ## 首次初始化
 
-在「环境与授权」中登录飞书、输入 MasterGo 个人令牌，再点击「完成配置并授权」。工作台会复用已安装的 Edge 或 Chrome，缺少可用浏览器时会为当前用户准备 Chromium。飞书 CLI 直接使用 Windows 可执行程序，无需 WSL 或额外安装 Node.js。远程对话启动的工作台会在远程主机准备这些组件。详见[初始化步骤](README.md#首次初始化)。
+在「环境与授权」中登录飞书、输入 MasterGo 个人令牌，再点击「完成配置并授权」。工作台会复用已安装的 Edge 或 Chrome，缺少可用浏览器时会为当前用户准备 Chromium。飞书 CLI 为必需组件，工作台会检查并按需安装 Windows 可执行程序，无需 WSL 或额外安装 Node.js。远程对话启动的工作台会在远程主机准备这些组件。详见[初始化步骤](README.md#首次初始化)。
 
 ## 通过 SSH 连接远程 Linux 的备选方式
 
@@ -72,7 +72,7 @@
 
 ## 使用和维护
 
-- 工作台启动后，在「模块配置」添加资料和获准测试的环境。飞书、MasterGo、浏览器取证和测试回传按需授权。详细流程见 [第一次检测](README.md#第一次检测)。
+- 工作台启动后，在「模块配置」添加资料和获准测试的环境。初始化时一次授权飞书、MasterGo、浏览器取证和测试回传等工具。详细流程见 [第一次检测](README.md#第一次检测)。
 - Windows 本机工作台的默认数据目录为 `%LOCALAPPDATA%\AI-QA-Center\studio`。使用自定义 `CODEX_HOME` 时可能另设子目录。切换 Codex 账号不会自动切换同一系统配置下的数据库。
 - 无法打开本机工作台时，请检查会话所属主机、插件启用状态、Codex 登录和内网连通性。排查问题时可以查看运行目录中的 `service.log`，不要公开原始日志或授权链接。
 - 等任务结束后再[升级或卸载插件](README.md#更新停用和卸载)。卸载插件会保留个人工作台数据。单独配置过外部工具的成员还应复核连接和授权。

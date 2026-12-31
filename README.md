@@ -2,7 +2,7 @@
 
 AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿和测试用例，让 Codex 分析接口、检测 Bug，再在工作台审核证据、提交修复和复测。也可以把已有 Codex 对话中发现的问题直接同步到 Bug Review。
 
-**v0.9.7** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
+**v0.9.8** 支持 Windows x64 和 Linux x86_64。这个公开仓库分发插件及安装说明。安装插件即可使用自己的工作台，仓库不存放成员的项目、测试记录、账户凭据或工作台数据库。
 
 运行插件的主机需要安装 Git。Linux 如未安装 Python 3.12，启动器会使用 curl 或 wget 获取已校验的解释器。
 
@@ -18,7 +18,7 @@ AI QA Center 是一款 Codex 插件。你可以按模块整理需求、设计稿
 3. 在新添加的市场中选择 **AI QA Center**，安装并启用。
 4. 在同一主机新建 Codex 会话，发送 **`$qa`**。也可在技能选择器搜索 `qa`，选择 `ai-qa-center:qa`。首次调用时按提示确认工具权限。
 
-首次启动需要联网。启动器按需从 [v0.9.7](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.7) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
+首次启动需要联网。启动器按需从 [v0.9.8](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.8) 下载工作台运行包。未变更的 Python 等组件沿用 [v0.9.2](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.2) 的发行文件。所有下载均使用 HTTPS，校验 SHA-256 后缓存在运行插件的主机上。使用远程会话时，由远程主机下载。即使完整下载了仓库 ZIP，首次启动仍可能需要下载组件。若下载失败，请先确认运行插件的主机能访问 GitHub 和发布文件下载地址。
 
 公开市场无需单独申请 GitHub 仓库读取权限。Codex 登录、组织的插件安装策略、模型额度和文档访问权限仍按各自账号执行。
 
@@ -52,12 +52,13 @@ codex plugin add ai-qa-center@ai-qa-plugins
 
 ## 首次初始化
 
-首次进入工作台会打开「环境与授权」。可选「后台继续」或「稍后设置」，随时从右上角的 Codex 状态按钮返回。已有连接会优先复用。
+首次进入工作台时，系统会在运行插件的主机上自动检查组件。飞书 CLI 是必需组件。系统中没有可用版本，或版本缺少扫码登录、读表等命令时，工作台会自动为当前用户安装兼容版本，保留原安装。工作台也会准备 MasterGo 连接器和浏览器，优先复用已有的 Chrome、Edge 或 Chromium。首次下载需要访问 GitHub Releases 和 Playwright 下载服务。
 
-1. **准备组件**　工作台在插件运行的 Windows 或 Linux 主机上检查依赖。缺少时，它会为当前用户准备飞书 CLI、MasterGo 连接器和 Chromium 无头浏览器。首次下载需要访问 GitHub Releases 和 Playwright 下载服务。已有可用的 Chrome、Edge 或 Chromium 时会跳过浏览器下载。Linux 如缺少浏览器系统库，请联系管理员安装后再点「重新检测」。
-2. **登录飞书**　扫码或打开授权页。首次使用可能需要先确认创建个人应用，再授权读取知识库、文档和电子表格。新用户无需复制 MCP 地址。旧版已连接的远程飞书 MCP 继续读取文档，表格由飞书 CLI 读取，两个登录状态分别检查。
-3. **连接 MasterGo**　如无已配置的连接，在向导中输入[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)。请勿将令牌发到聊天中。
-4. **确认授权**　展开查看工具后点击「完成配置并授权」。工作台向 Codex 注册所需的连接，批准 QA 插件 15 个工具、飞书和 MasterGo 各 2 个工具，并重新验证连接和权限。只想启用部分功能时，可在「分组授权」中管理已连接服务的权限。
+「环境与授权」只提示需要你操作的事项，已有登录和连接会优先复用。可随时点击右上角的 Codex 状态返回。
+
+1. **登录飞书**　扫码或打开授权页。首次使用可能要先确认创建个人应用，再授权读取知识库、文档和电子表格。已配置远程飞书 MCP 时，文档继续使用该连接，飞书 CLI 仍需单独获得电子表格只读权限。
+2. **连接 MasterGo**　没有可复用的连接时，在工作台输入[个人访问令牌](https://mastergo.com/help/ai-features/magic-mcp.html)，请勿将令牌发到聊天中。已有的外部连接若仅支持读取设计稿，仍可完成初始化，但无法通过它导出截图。
+3. **完成配置并授权**　点击一次即可注册连接并授权工作台需要的全部工具，包括 QA 插件的 15 个工具、飞书和 MasterGo 各 2 个工具。代码修复时仍需单独确认允许修改的仓库。
 
 配置会写入当前系统用户的 Codex 配置文件，包含 MasterGo 令牌，使用同一配置的其他对话也会生效。已有对话未刷新时，请新建 Codex 对话。向导保留手动配置的连接和权限。撤销工作台添加的授权会保留连接，若需注销账号或吊销令牌，请在对应服务中操作。
 
@@ -66,7 +67,7 @@ codex plugin add ai-qa-center@ai-qa-plugins
 ## 第一次检测
 
 1. 在左上角的模块选择器中点击「新建模块」。进入「模块配置」，填写获准测试的环境地址和仓库路径，添加 PRD、UI 设计稿、接口文档、数据库设计或测试用例。可添加多个仓库，配置会自动保存。
-2. 在「环境与授权」核对 Codex 和 QA MCP 状态。按本次任务需要连接外部服务并批准工具。只提交允许当前 Codex 账号处理的资料和代码。
+2. 在「环境与授权」核对 Codex 和 QA MCP 状态。首次使用请完成工作台授权。只提交允许当前 Codex 账号处理的资料和代码。
 3. 点击「发起检测」，选择「Bug 检测」或「接口分析」，勾选本轮资料并提交。预检未通过时可返回补充资料，或明确选择只使用可访问的内容继续。
 4. 在「测试记录」查看任务进度、完整 Prompt 和结果。可取消排队、停止执行、重新检测或打开模块对话。停止任务不会撤销已回传的记录和已写入的代码。
 
@@ -144,4 +145,4 @@ codex plugin marketplace remove ai-qa-plugins
 
 ## 更多信息
 
-[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.7) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)
+[发行文件](https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/tag/v0.9.8) · [第三方依赖许可](THIRD_PARTY_NOTICES.md)

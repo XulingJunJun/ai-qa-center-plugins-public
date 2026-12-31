@@ -1,6 +1,6 @@
 {
-  "version": "0.9.7",
-  "runtime": "d51f1d47379487a42dd696d421613c34e9bb70bc3fce14e917866a0e152ddb45",
+  "version": "0.9.8",
+  "runtime": "eaf0357c7979eeb3feea1a69dec73e00c41abbe527dae3a61bf70ed0ef3f85d8",
   "files": {
     "codex.00": "daa447a81b4a1ca150b171a673bebe9de4e2fdd9ac6cfd8f5781642db9ad82e2",
     "codex.01": "9aba128de1496970531b215c8dd9de3d52e998d027731793e2934a42e3062593",
@@ -8,5 +8,5 @@
     "mastergo.zip": "1b78f26d92f0e9ddc6d5f0dd8b1f771607e1659ad93f6406d0365f9342af2520"
   },
   "parts": 2,
-  "url": "https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/download/v0.9.7"
+  "url": "https://github.com/XulingJunJun/ai-qa-center-plugins-public/releases/download/v0.9.8"
 }
